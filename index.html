@@ -1,0 +1,188 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Validador de Guia</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:550px;
+    background:#fff;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#1e293b;
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.subtitulo{
+    color:#64748b;
+    margin-bottom:25px;
+}
+
+.campo{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#334155;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:1px solid #dbe2ea;
+    border-radius:12px;
+    font-size:15px;
+    transition:.3s;
+}
+
+input:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+}
+
+button{
+    width:100%;
+    border:none;
+    background:#2563eb;
+    color:#fff;
+    padding:15px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.resultado{
+    margin-top:25px;
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    padding:18px;
+    display:none;
+}
+
+.resultado h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.texto{
+    color:#334155;
+    line-height:1.7;
+}
+
+.dias{
+    font-size:28px;
+    font-weight:700;
+    color:#2563eb;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Validador de Guia</h1>
+    <p class="subtitulo">
+        Calcule automaticamente os dias entre a solicitação e o agendamento.
+    </p>
+
+    <div class="campo">
+        <label>Data da Solicitação</label>
+        <input type="date" id="solicitacao">
+    </div>
+
+    <div class="campo">
+        <label>Data do Agendamento</label>
+        <input type="date" id="agendamento">
+    </div>
+
+    <button onclick="calcularDias()">
+        Calcular Validade
+    </button>
+
+    <div class="resultado" id="resultado">
+        <h3>Resultado</h3>
+
+        <div class="dias" id="dias"></div>
+
+        <div class="texto" id="mensagem"></div>
+    </div>
+
+</div>
+
+<script>
+
+function calcularDias(){
+
+    const solicitacao = document.getElementById('solicitacao').value;
+    const agendamento = document.getElementById('agendamento').value;
+
+    if(!solicitacao || !agendamento){
+        alert('Preencha as duas datas.');
+        return;
+    }
+
+    const dataSolicitacao = new Date(solicitacao);
+    const dataAgendamento = new Date(agendamento);
+
+    const diferenca = dataAgendamento - dataSolicitacao;
+    const dias = Math.ceil(diferenca / (1000 * 60 * 60 * 24));
+
+    if(dias < 0){
+        alert('A data do agendamento não pode ser anterior à solicitação.');
+        return;
+    }
+
+    document.getElementById('resultado').style.display = 'block';
+
+    document.getElementById('dias').innerText =
+    dias + ' dias';
+
+    document.getElementById('mensagem').innerHTML =
+    'Dias entre a solicitação e o agendamento: <strong>' + dias + ' dias</strong>.<br>' +
+    'Resultado: <strong>Guia válida até a data do agendamento.</strong>';
+}
+
+</script>
+
+</body>
+</html>
+```
